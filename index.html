@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimal Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .product-card:hover .upload-btn { opacity: 1; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white border-b border-gray-200">
+        <nav class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2 font-bold text-xl text-blue-600">Store Name</div>
+            <button onclick="toggleCart()" class="relative p-2 hover:bg-gray-100 rounded-full">
+                🛒 <span id="cart-count" class="absolute top-0 right-0 bg-blue-600 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section id="hero" class="relative h-[400px] flex items-center justify-center text-white overflow-hidden">
+        <img id="banner-img" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-black/40"></div>
+        <div class="relative z-10 text-center px-4">
+            <h1 class="text-5xl font-medium mb-4">Pure Aesthetic</h1>
+            <label class="cursor-pointer bg-white text-gray-900 px-8 py-3 rounded-lg font-medium hover:bg-gray-100">
+                Change Banner
+                <input type="file" class="hidden" onchange="changeBanner(event)">
+            </label>
+        </div>
+    </section>
+
+    <!-- Grid -->
+    <main class="max-w-7xl mx-auto px-6 py-12">
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Products will load here via JS -->
+        </div>
+    </main>
+
+    <!-- Cart Overlay -->
+    <div id="cart-sidebar" class="hidden fixed inset-0 z-50 flex justify-end bg-black/50">
+        <div class="w-full max-w-md bg-white p-8">
+            <div class="flex justify-between mb-8">
+                <h2 class="text-2xl font-medium">Your Cart</h2>
+                <button onclick="toggleCart()">Close</button>
+            </div>
+            <div id="cart-items"></div>
+            <div id="cart-total" class="font-bold text-xl mt-8"></div>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            { id: 1, name: 'Minimalist Chair', price: 129, image: 'https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=400&q=80' },
+            { id: 2, name: 'Desk Lamp', price: 45, image: 'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=400&q=80' }
+        ];
+        let cart = [];
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = products.map(p => `
+                <div class="product-card bg-white p-4 rounded-xl border border-gray-200">
+                    <img src="${p.image}" class="w-full h-64 object-cover rounded-lg mb-4">
+                    <h3 class="font-medium">${p.name}</h3>
+                    <p class="font-bold">$${p.price}</p>
+                    <button onclick="addToCart(${p.id})" class="mt-4 w-full bg-blue-600 text-white py-2 rounded">Add to Cart</button>
+                </div>
+            `).join('');
+        }
+
+        function changeBanner(e) {
+            const file = e.target.files[0];
+            if (file) document.getElementById('banner-img').src = URL.createObjectURL(file);
+        }
+
+        function toggleCart() {
+            const sb = document.getElementById('cart-sidebar');
+            sb.classList.toggle('hidden');
+        }
+
+        function addToCart(id) {
+            const p = products.find(x => x.id === id);
+            cart.push(p);
+            document.getElementById('cart-count').innerText = cart.length;
+            alert('Added to cart!');
+        }
+
+        renderProducts();
+    </script>
+</body>
+</html>
